@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Igloo Paper – $BRRRPENGU</title>
+<meta name="description" content="The Igloo Paper: the story, values and roadmap of the Brrr Igloo and $BRRRPENGU on Solana.">
+<style>
+  :root{--bg:#0a1220;--line:#203250;--txt:#e6edf5;--mut:#93a6bd;--ice:#8fd8f5;--gold:#d9b648}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.75 "Iowan Old Style","Palatino Linotype",Georgia,serif}
+  .wrap{max-width:780px;margin:0 auto;padding:0 20px 90px}
+  .cover{min-height:82vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-bottom:1px solid var(--line);padding:60px 0 50px}
+  .mark{width:76px;height:76px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:26px}
+  .kicker{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+  .cover h1{font-size:46px;font-weight:600;letter-spacing:.01em;margin:14px 0 8px}
+  .cover .lead{font-size:19px;color:var(--ice);margin:0 0 30px;font-style:italic}
+  .meta{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:13px;color:var(--mut);line-height:1.9}
+  .meta span{color:var(--txt)}
+  .toc{border-bottom:1px solid var(--line);padding:38px 0}
+  .toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:36px}
+  .toc li{break-inside:avoid;padding:4px 0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14.5px}
+  .toc a{color:var(--txt);text-decoration:none}
+  .toc a span{color:var(--gold);display:inline-block;width:28px}
+  @media(max-width:560px){.toc ol{columns:1}.cover h1{font-size:36px}}
+  section{padding:42px 0 10px;border-bottom:1px solid var(--line)}
+  h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 6px;font-weight:600}
+  h3.title{font-size:28px;font-weight:600;margin:0 0 18px;line-height:1.3}
+  h4{font-size:18.5px;margin:26px 0 6px;color:var(--ice);font-weight:600}
+  p{margin:10px 0}
+  .abstract{border-left:2px solid var(--gold);padding:4px 0 4px 20px;font-size:17.5px}
+  blockquote{margin:18px 0;padding:0 0 0 20px;border-left:2px solid var(--ice);color:#cfe3f1;font-style:italic}
+  blockquote cite{display:block;font-style:normal;color:var(--mut);font-size:14px;margin-top:4px}
+  .laws{counter-reset:l;list-style:none;padding:0;margin:14px 0}
+  .laws li{counter-increment:l;padding:12px 0 12px 54px;position:relative;border-bottom:1px dashed var(--line)}
+  .laws li:before{content:counter(l,upper-roman);position:absolute;left:0;top:12px;color:var(--gold);font-weight:600;width:40px;text-align:right}
+  .laws b{display:block;font-size:17.5px}
+  .laws small{color:var(--mut);font-size:14.5px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14.5px;line-height:1.5}
+  th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  td:first-child{color:var(--txt);font-weight:600;white-space:nowrap}
+  .k td:first-child{width:34%}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#0a1322;border:1px solid var(--line);padding:2px 6px;border-radius:5px;word-break:break-all;white-space:normal}
+  .ok{color:#86d9a6;font-weight:600}
+  .small{color:var(--mut);font-size:13px}
+  a{color:var(--ice)}
+  .phase{display:grid;grid-template-columns:120px 1fr;gap:6px 18px;margin:18px 0}
+  .phase .ph{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);padding-top:4px}
+  .phase ul{margin:0;padding-left:18px}
+  .phase li{margin:4px 0}
+  @media(max-width:560px){.phase{grid-template-columns:1fr}}
+  .note{color:var(--mut);font-size:14.5px}
+  .risk{background:#121c2e;border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:13.5px;color:#b9c7d8;line-height:1.6}
+  footer{text-align:center;padding:40px 0 0;color:var(--mut);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:13px}
+  footer .motto{font-family:"Iowan Old Style",Georgia,serif;font-style:italic;color:var(--ice);font-size:16px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13px;padding:16px 0 0"><a href="/" style="text-decoration:none">← brrrpenguin.com</a></div>
+
+<div class="cover">
+  <div class="mark">🐧</div>
+  <div class="kicker">The Brrr Igloo</div>
+  <h1>The Igloo Paper</h1>
+  <p class="lead">Ice cold. Printer warm. Nobody freezes alone.</p>
+  <div class="meta">
+    Token: <span>$BRRRPENGU</span> · Network: <span>Solana</span><br>
+    Version <span>1.0</span> · <span>December 2026</span>
+  </div>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s1"><span>01</span>Summary</a></li>
+    <li><a href="#s2"><span>02</span>Vision &amp; Values</a></li>
+    <li><a href="#s3"><span>03</span>The Legend of the Igloo</a></li>
+    <li><a href="#s4"><span>04</span>The Laws of the Igloo</a></li>
+    <li><a href="#s5"><span>05</span>Structure of the Colony</a></li>
+    <li><a href="#s6"><span>06</span>The Bank of Brrr</a></li>
+    <li><a href="#s7"><span>07</span>Token &amp; Transparency</a></li>
+    <li><a href="#s8"><span>08</span>Roadmap</a></li>
+    <li><a href="#s9"><span>09</span>Ideas &amp; Collaboration</a></li>
+    <li><a href="#s10"><span>10</span>Safety</a></li>
+    <li><a href="#s11"><span>11</span>Risk Disclosure</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2>01 · Summary</h2>
+  <h3 class="title">A memecoin built on community, not on promises.</h3>
+  <p class="abstract">$BRRRPENGU is a community token on Solana. It promises no returns and no utility it cannot deliver. At its core is a community – the Brrrpengu Colony – and a story that keeps growing with it.</p>
+  <p>The project launched in late November 2026 as a fair launch on pump.fun, with no presale and no insider allocations. The founder's share is small and publicly verifiably locked for twelve months. The colony gathers in the <a href="https://t.me/brrrigloo">Brrr Igloo</a> on Telegram and at <a href="https://x.com/BRRRPENGU">@BRRRPENGU</a>.</p>
+  <p>This paper describes what the project stands for, how the colony is organized and what comes next.</p>
+</section>
+
+<section id="s2">
+  <h2>02 · Vision &amp; Values</h2>
+  <h3 class="title">Built for years, not for weeks.</h3>
+  <p>Most memecoins live on a short burst of hype and then disappear. We take a different path: value is created where people come together, create together and trust each other.</p>
+  <p>Three principles follow from that:</p>
+  <p><b>Transparency over promises.</b> We only announce what we can deliver, and we make what we do verifiable.</p>
+  <p><b>Community over self-interest.</b> There are no paid promoters. Growth comes from the colony itself.</p>
+  <p><b>Consistency over speed.</b> We build step by step – whether the market is running hot or ice cold.</p>
+</section>
+
+<section id="s3">
+  <h2>03 · The Legend of the Igloo</h2>
+  <h3 class="title">A story that grows with its colony.</h3>
+  <p class="note">The legend is deliberately open-ended. Every milestone the community reaches becomes a new chapter.</p>
+
+  <h4>I. The Great Freeze</h4>
+  <p>The coldest winter the blockchain had ever seen arrived. Charts turned red, wallets went silent, and the Bear took over the ice. One by one, the penguins moved on. Only one stayed: <b>Brrrpengu</b>.</p>
+
+  <h4>II. The Brrr Igloo</h4>
+  <p>Brrrpengu knew the oldest secret of the South Pole: penguins don't survive minus fifty degrees because they are the strongest, but because they huddle together. Those freezing on the outside gradually find their place in the warm center.</p>
+  <p>So he built an igloo out of ice and snow – the Brrr Igloo – and carved a single rule above the door:</p>
+  <blockquote>Whoever is freezing may come in.</blockquote>
+  <p>Inside, he fired up an old printing machine: the Bank of Brrr. It runs on one thing only – the warmth of the colony.</p>
+
+  <h4>III. The First Companions</h4>
+  <p>Brrrpengu was not alone for long. On a stormy night, a penguin rose from the icy sea, took his place silently beside the door, and stayed. Ever since, he has watched over who enters the Igloo – kind to everyone who is freezing, unyielding toward anyone who brings trouble. The colony calls him <b>the Door Guardian</b>. No one knows his name yet.</p>
+  <p>Next to the Igloo, the outline of another penguin can be seen in the ice – still frozen.</p>
+  <blockquote>When the colony is big enough, the ice will melt.<cite>– Brrrpengu</cite></blockquote>
+
+  <h4>IV. The Fur Coat</h4>
+  <p>One night, the Bear himself knocked on the Igloo. Brrrpengu invited him in and challenged him to a game of cards. The Bear lost. Ever since, Brrrpengu has worn the Bear's fur coat – a reminder that every winter comes to an end.</p>
+
+  <h4>V. The Warmth of the Colony</h4>
+  <p>Brrrpengu built the Igloo, and the Door Guardian protects it. But only the colony can keep it warm. Every penguin contributes – whether they post every day or are simply there. A single penguin freezes; a thousand penguins defy any storm. That is why there are no unimportant members in the Brrr Igloo.</p>
+  <blockquote>I built the Igloo. You make it a home.<cite>– Brrrpengu</cite></blockquote>
+
+  <h4>VI. The Wall of Keepers</h4>
+  <p>As the Igloo grew, Brrrpengu carved a great wall into the ice. Whoever serves the colony well has their name carved into it – for good. Most of the spaces are still empty. They are waiting for those who earn them.</p>
+</section>
+
+<section id="s4">
+  <h2>04 · The Laws of the Igloo</h2>
+  <h3 class="title">Five principles that apply to everyone.</h3>
+  <ol class="laws">
+    <li><b>Whoever is freezing may come in.</b><small>Everyone who comes in good faith is welcome.</small></li>
+    <li><b>Nobody freezes alone.</b><small>In hard times, we huddle closer.</small></li>
+    <li><b>The center belongs to everyone.</b><small>Everyone gets their turn; no one is left out.</small></li>
+    <li><b>The machine runs on the warmth of the colony.</b><small>Progress comes from shared effort.</small></li>
+    <li><b>Every penguin counts.</b><small>No contribution is too small to keep the Igloo warm.</small></li>
+  </ol>
+</section>
+
+<section id="s5">
+  <h2>05 · Structure of the Colony</h2>
+  <h3 class="title">Roles bring recognition, not power.</h3>
+  <p>Roles are awarded for commitment only – never for money or purchases. They come with no admin rights. New roles appear as the colony grows.</p>
+  <table>
+    <tr><th>Role</th><th>Purpose</th><th>How it's earned</th></tr>
+    <tr><td>Brrrpengu</td><td>Founder of the Igloo</td><td>–</td></tr>
+    <tr><td>The Door Guardian</td><td>Moderation, protecting the community</td><td>Name revealed at 500 Bills</td></tr>
+    <tr><td>The Frozen One</td><td>A future team member</td><td>When the colony grows</td></tr>
+    <tr><td>Contest Captain</td><td>Organizes contests and campaigns</td><td>By invitation</td></tr>
+    <tr><td>Fire Keeper</td><td>Welcomes and guides new members</td><td>For helping others</td></tr>
+    <tr><td>Ice Carver</td><td>Creates memes and art</td><td>Contest winners</td></tr>
+    <tr><td>OG Penguin</td><td>Member from day one</td><td>The first 100 members</td></tr>
+    <tr><td>Vault Keeper</td><td>Inner circle of supporters</td><td>From 10,000 Bills</td></tr>
+    <tr><td>Igloo Council</td><td>A voice in the project's direction</td><td>From 50,000 Bills</td></tr>
+  </table>
+</section>
+
+<section id="s6">
+  <h2>06 · The Bank of Brrr</h2>
+  <h3 class="title">Making engagement visible.</h3>
+  <p>Every like on a post from @BRRRPENGU counts as one <b>Bill</b>. The total is tracked automatically every day and shown in our X bio. When the colony hits a milestone, it unlocks something together.</p>
+  <table class="k">
+    <tr><th>Milestone</th><th>Unlocks</th></tr>
+    <tr><td>500 Bills</td><td>The Door Guardian is revealed</td></tr>
+    <tr><td>1,000 Bills</td><td>The colony decides one post on X</td></tr>
+    <tr><td>5,000 Bills</td><td>Community Meme of the Month on the official account</td></tr>
+    <tr><td>10,000 Bills</td><td>The first Vault Keepers are named</td></tr>
+    <tr><td>25,000 Bills</td><td>The colony picks Brrrpengu's next look</td></tr>
+    <tr><td>50,000 Bills</td><td>The Igloo Council is formed</td></tr>
+  </table>
+  <p class="note">Bills are an engagement counter. They are not a token and have no monetary value.</p>
+</section>
+
+<section id="s7">
+  <h2>07 · Token &amp; Transparency</h2>
+  <h3 class="title">Everything that should be verifiable, is.</h3>
+  <table class="k">
+    <tr><td>Name / Ticker</td><td>Brrr Penguin · $BRRRPENGU</td></tr>
+    <tr><td>Network</td><td>Solana</td></tr>
+    <tr><td>Launch</td><td>Late November 2026, fair launch on pump.fun – no presale, no insider allocation</td></tr>
+    <tr><td>Total supply</td><td>1,000,000,000</td></tr>
+    <tr><td>Contract address</td><td><code>8vocBTDeC6AAr8dn58asMQ47c4qMKeQheXKAaPRpump</code></td></tr>
+    <tr><td>Founder's share</td><td>approx. 0.67% (6,670,047 tokens)<br><span class="ok">Locked until December 1, 2027</span> via Jupiter Lock. No one can cancel the lock early.<br><a href="https://lock.jup.ag/token/8vocBTDeC6AAr8dn58asMQ47c4qMKeQheXKAaPRpump">View the lock publicly →</a><br><span class="small">Note: because the tokens sit in the lock contract, some scanners show the creator balance as "sold". They were not sold – they are locked.</span></td></tr>
+    <tr><td>Mint &amp; freeze</td><td>Disabled – no new tokens can be created and no wallets can be frozen.</td></tr>
+    <tr><td>Marketing</td><td>No paid promoters, influencers or "calls".</td></tr>
+  </table>
+</section>
+
+<section id="s8">
+  <h2>08 · Roadmap</h2>
+  <h3 class="title">Step by step, without empty deadlines.</h3>
+  <div class="phase">
+    <div class="ph">Done</div>
+    <ul>
+      <li>The Brrr Igloo on Telegram, protected against bots and spam</li>
+      <li>PFP generator at <a href="https://brrrpenguin.com/#make">brrrpenguin.com</a></li>
+      <li>Bank of Brrr with automatic tracking and milestones</li>
+      <li>Founder's share locked for twelve months</li>
+      <li>24 Days of Brrr – an advent calendar on X</li>
+    </ul>
+    <div class="ph">In progress</div>
+    <ul>
+      <li>Colony meme contest</li>
+      <li>Official sticker pack, with motifs voted on by the colony</li>
+      <li>Brrr's Diary – the legend as an ongoing series on X</li>
+      <li>The reveal of the Door Guardian</li>
+    </ul>
+    <div class="ph">Planned</div>
+    <ul>
+      <li>Seasonal looks and artwork</li>
+      <li>Short animated clips</li>
+      <li>Formation of the Igloo Council</li>
+    </ul>
+  </div>
+  <p class="note">The roadmap describes intentions, not commitments to dates or price performance.</p>
+</section>
+
+<section id="s9">
+  <h2>09 · Ideas &amp; Collaboration</h2>
+  <h3 class="title">Good ideas get a name.</h3>
+  <p>Suggestions from the colony are collected publicly in the <b>"Ideas &amp; Wishes"</b> topic. Every Sunday, the community votes on the best ones. When an idea is put into practice, we credit its author on X. If something is already planned, we say so openly.</p>
+  <p>Offers, partnerships and business inquiries go exclusively to our moderator <b>@postelger</b> – not to the group.</p>
+</section>
+
+<section id="s10">
+  <h2>10 · Safety</h2>
+  <h3 class="title">What we will never do.</h3>
+  <ul>
+    <li>The team never sends the first direct message.</li>
+    <li>No one from the team will ever ask for your seed phrase, private key or payments.</li>
+    <li>"Support", "airdrop" or "presale" offers via DM are scams.</li>
+    <li>The contract address above is the only official one.</li>
+  </ul>
+  <p><b>Official channels:</b> <a href="https://brrrpenguin.com">brrrpenguin.com</a> · <a href="https://x.com/BRRRPENGU">x.com/BRRRPENGU</a> · <a href="https://t.me/brrrigloo">t.me/brrrigloo</a></p>
+</section>
+
+<section id="s11" style="border-bottom:0">
+  <h2>11 · Risk Disclosure</h2>
+  <div class="risk">$BRRRPENGU is a memecoin created for entertainment and community building. It has no intrinsic value and carries no claims, rights or expectation of profit. Crypto assets are highly volatile and can lose their entire value. This document is not investment, financial or legal advice. Everyone is responsible for their own decisions and should do their own research.</div>
+</section>
+
+<footer>
+  <div class="motto">Ice cold. Printer warm. Nobody freezes alone.</div>
+  The Brrr Igloo · Igloo Paper v1.0 · December 2026
+</footer>
+
+</div>
+</body>
+</html>
